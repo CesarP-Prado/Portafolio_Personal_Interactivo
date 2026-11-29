@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cesar Prado | Portafolio Personal Interactivo</title>
+  <meta name="description" content="Portafolio personal interactivo y modular desarrollado con HTML5 semántico, CSS moderno (Flexbox y Grid) y JavaScript Vanilla ES6+ empaquetado con Vite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/style.css">
+</head>
+<body>
+  <!-- ENCABEZADO Y BARRA DE NAVEGACIÓN (FLEXBOX) -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand">
+        <span class="brand-badge">CESUN 08IDESVA</span>
+        <h1 class="brand-title">Cesar Prado <span>/ Dev</span></h1>
+      </div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">Sobre Mí</a></li>
+          <li><a href="#form-section" class="nav-link">Gestionar Proyectos</a></li>
+          <li><a href="#projects" class="nav-link">Galería</a></li>
+          <li><a href="#contact" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="https://github.com/CesarPrado" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <!-- SECCIÓN HERO / SOBRE MÍ -->
+    <section id="about" class="section hero-section">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="status-indicator">
+            <span class="status-dot"></span> Disponible para nuevos proyectos FrontEnd
+          </div>
+          <h2 class="hero-title">Ingeniería en Desarrollo de Software & Arquitectura Web</h2>
+          <p class="hero-description">
+            Bienvenido al avance de mi portafolio interactivo para la materia <strong>Desarrollo de Software Frontend I</strong>. 
+            Esta aplicación demuestra el uso de <strong>Vite</strong>, módulos ES6 nativos, maquetación semántica y persistencia en <strong>LocalStorage</strong> para la gestión dinámica de proyectos.
+          </p>
+          <div class="hero-tags">
+            <span class="tag">HTML5 Semántico</span>
+            <span class="tag">CSS Grid & Flexbox</span>
+            <span class="tag">JavaScript ES6+</span>
+            <span class="tag">Vite Modular</span>
+            <span class="tag">LocalStorage</span>
+          </div>
+          <div class="hero-cta">
+            <a href="#form-section" class="btn btn-primary">Registrar Proyecto</a>
+            <a href="#projects" class="btn btn-secondary">Explorar Galería</a>
+          </div>
+        </div>
+        <div class="hero-card-preview">
+          <div class="code-badge">
+            <div class="code-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="code-filename">portfolio.config.js</span>
+            </div>
+            <pre><code>const student = {
+  name: "Cesar Enrique Prado Prado",
+  degree: "Ing. en Desarrollo de Software",
+  term: "8vo Cuatrimestre",
+  group: "08IDESVA",
+  stack: ["ES6", "Vite", "CSS Grid", "Flexbox"]
+};</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN FORMULARIO DE CAPTURA Y VALIDACIÓN -->
+    <section id="form-section" class="section form-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Captura y Validación</span>
+          <h2 class="section-title">Registrar Nuevo Proyecto</h2>
+          <p class="section-subtitle">
+            Ingresa los detalles del proyecto a continuación. Los campos son validados en JavaScript en tiempo real y persistidos en el almacenamiento local de tu navegador.
+          </p>
+        </div>
+
+        <div class="form-wrapper">
+          <form id="project-form" class="project-form" novalidate>
+            <!-- Banner global de retroalimentación visual -->
+            <div id="form-global-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+            <div class="form-grid">
+              <!-- Campo 1: Título -->
+              <div class="form-group">
+                <label for="project-title" class="form-label">
+                  Título del Proyecto <span class="required">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="project-title" 
+                  name="title" 
+                  class="form-control" 
+                  placeholder="Ej: Dashboard de Métricas y Rendimiento" 
+                  required
+                >
+                <span id="error-project-title" class="error-message" role="alert"></span>
+              </div>
+
+              <!-- Campo 2: Categoría -->
+              <div class="form-group">
+                <label for="project-category" class="form-label">
+                  Categoría / Rol <span class="required">*</span>
+                </label>
+                <select id="project-category" name="category" class="form-control" required>
+                  <option value="">-- Selecciona una categoría --</option>
+                  <option value="Frontend">Frontend UI/UX</option>
+                  <option value="Backend">Backend & APIs</option>
+                  <option value="FullStack">FullStack Moderno</option>
+                  <option value="Ingeniería de Software">Ingeniería de Software / Calidad</option>
+                  <option value="Móvil">Desarrollo Móvil</option>
+                </select>
+                <span id="error-project-category" class="error-message" role="alert"></span>
+              </div>
+
+              <!-- Campo 3: Tecnologías -->
+              <div class="form-group">
+                <label for="project-tech" class="form-label">
+                  Tecnologías Utilizadas <span class="required">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="project-tech" 
+                  name="technologies" 
+                  class="form-control" 
+                  placeholder="Ej: Vite, CSS Grid, ES6, LocalStorage (separadas por coma)" 
+                  required
+                >
+                <span id="error-project-tech" class="error-message" role="alert"></span>
+              </div>
+
+              <!-- Campo 4: URL de Proyecto o Repositorio -->
+              <div class="form-group">
+                <label for="project-url" class="form-label">
+                  Enlace al Repositorio / Demo (Opcional)
+                </label>
+                <input 
+                  type="url" 
+                  id="project-url" 
+                  name="demoUrl" 
+                  class="form-control" 
+                  placeholder="https://github.com/CesarPrado/mi-proyecto"
+                >
+                <span id="error-project-url" class="error-message" role="alert"></span>
+              </div>
+
+              <!-- Campo 5: Descripción -->
+              <div class="form-group full-width">
+                <label for="project-desc" class="form-label">
+                  Descripción Técnica del Proyecto <span class="required">*</span>
+                </label>
+                <textarea 
+                  id="project-desc" 
+                  name="description" 
+                  class="form-control" 
+                  rows="4" 
+                  placeholder="Describe el objetivo, la arquitectura implementada y los retos técnicos superados..."
+                  required
+                ></textarea>
+                <span id="error-project-desc" class="error-message" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Botones de Acción del Formulario (Flexbox) -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btn-submit-project">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                <span>Guardar y Publicar en Portafolio</span>
+              </button>
+              <button type="reset" class="btn btn-secondary" id="btn-reset-form">
+                <span>Limpiar Formulario</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN GALERÍA DE PROYECTOS (CSS GRID) -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <span class="section-tag">Galería Dinámica</span>
+            <h2 class="section-title">Proyectos Destacados</h2>
+            <p class="section-subtitle">
+              Renderizado dinámico mediante JavaScript con método <code>.map()</code> y tarjetas responsivas CSS Grid.
+            </p>
+          </div>
+          <!-- Contador visible de registros -->
+          <div class="counter-badge-box">
+            <span class="counter-label">Total de Proyectos:</span>
+            <span id="projects-counter" class="counter-number">0</span>
+            <button id="btn-restore-seeds" class="btn btn-outline btn-sm" title="Restablecer proyectos demostrativos">
+              ↻ Restaurar Semilla
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid de Tarjetas (CSS Grid repeat(auto-fill, minmax(...))) -->
+        <div id="projects-grid" class="projects-grid" aria-live="polite">
+          <!-- Las tarjetas se inyectan dinámicamente mediante ui.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section id="contact" class="section contact-section">
+      <div class="container contact-container">
+        <div class="contact-box">
+          <h2 class="section-title">¿Tienes un proyecto en mente?</h2>
+          <p class="section-subtitle">
+            Cesar Enrique Prado Prado — Estudiante de 8vo Cuatrimestre de Ingeniería en Desarrollo de Software en CESUN Universidad.
+          </p>
+          <div class="contact-details">
+            <span class="contact-item">📧 <strong>Correo:</strong> 2402230132@cesunbc.edu.mx</span>
+            <span class="contact-item">🎓 <strong>Matrícula:</strong> 2402230132</span>
+            <span class="contact-item">📍 <strong>Campus:</strong> CESUN Universidad, Tijuana B.C.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA INSTITUCIONAL -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <p class="footer-copy">
+        &copy; 2026 <strong>Cesar Enrique Prado Prado</strong> — Desarrollo de Software Frontend I | CESUN Universidad.
+      </p>
+      <p class="footer-meta">
+        Semana 5 &bull; Avance 1: Creación de un Portafolio Personal Interactivo &bull; Grupo 08IDESVA
+      </p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT MODULAR ES6 EMPAQUETADO CON VITE -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
