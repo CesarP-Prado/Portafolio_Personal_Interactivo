@@ -96,6 +96,7 @@ Portafolio_Personal_Interactivo/
 
 ---
 
-## 🔗 5. Enlace al Repositorio Público en GitHub
+## 🔗 5. Enlace al Repositorio y Demo en Vivo (GitHub Pages)
 
-👉 **[https://github.com/CesarP-Prado/Portafolio_Personal_Interactivo](https://github.com/CesarP-Prado/Portafolio_Personal_Interactivo)**
+- **Repositorio Público:** [https://github.com/CesarP-Prado/Portafolio_Personal_Interactivo](https://github.com/CesarP-Prado/Portafolio_Personal_Interactivo)
+- **Demo en Vivo (GitHub Pages):** [https://cesarp-prado.github.io/Portafolio_Personal_Interactivo/](https://cesarp-prado.github.io/Portafolio_Personal_Interactivo/)
