@@ -1,48 +1,42 @@
-# 🌟 Portafolio Personal Interactivo — Avance 1
+# 🚀 Portafolio Personal Interactivo — Avance 2 (Gestión Dinámica, CRUD y Asincronía)
 
 > **Institución:** Centro de Estudios Superiores del Noroeste (CESUN Universidad)  
 > **Carrera:** Licenciatura en Ingeniería en Desarrollo de Software  
 > **Asignatura:** Desarrollo de Software Frontend I  
 > **Profesor:** Mtro. José Alfredo Martínez Cosío  
 > **Alumno:** Cesar Enrique Prado Prado (Matrícula: 2402230132)  
-> **Grupo:** 08IDESVA | **Cuatrimestre:** Octavo | **Semana:** Semana 5 (Avance 1)
+> **Grupo:** 08IDESVA | **Cuatrimestre:** Octavo | **Semana:** Semana 6 (Avance 2)
 
 ---
 
 ## 📌 1. Panorama General del Proyecto
 
-Este proyecto corresponde a la entrega del **Avance 1 (Cimentación Visual, Modularidad y Flujo Inicial)** del proyecto integrador de la materia **Desarrollo de Software Frontend I**. Se trata de una aplicación web interactiva que funciona como un portafolio profesional para mostrar proyectos, capacidades y habilidades técnicas de desarrollo de software.
+Este proyecto corresponde a la evolución hacia el **Avance 2 (Persistencia Consolidada, Asincronía y Operaciones CRUD)** del proyecto integrador de la materia **Desarrollo de Software Frontend I**. Se trata de una aplicación web interactiva tipo *DevHub / Portafolio Dinámico* construida con estándares modernos nativos (**HTML5 Semántico**, **CSS3 con variables en `:root`, Flexbox y CSS Grid** y **JavaScript Vanilla ES6+**) empaquetada con **Vite 5**.
 
-La aplicación ha sido desarrollada utilizando estándares modernos de desarrollo FrontEnd sin librerías ni frameworks pesados (JavaScript Vanilla ES6+), empaquetada mediante **Vite**, maquetada con **HTML5 Semántico**, estilizada con **CSS Grid y Flexbox**, e implementando validación de formularios en el DOM y persistencia segura en **LocalStorage**.
+En esta segunda entrega se consolida la arquitectura modular incorporando operaciones **CRUD** completas (Crear, Leer, Actualizar y Eliminar), persistencia segura en **`localStorage`** y **`sessionStorage`** protegida con bloques `try / catch`, consumo asíncrono de una **Mock API (`JSONPlaceholder`)** mediante `fetch()` y `async / await`, y un sistema de **búsqueda y filtrado multicriterio** en tiempo real con `.filter()`.
 
 ---
 
-## 🚀 2. Características Principales Implementadas (Rúbrica Avance 1)
+## 🚀 2. Características Implementadas (Rúbrica Avance 2)
 
-1. **Arquitectura y Modularidad ES6+:**
-   - Estructuración limpia en módulos nativos de JavaScript con `import` y `export`.
-   - Separación de responsabilidades:
-     - `src/modules/storage.js`: Persistencia segura en `LocalStorage` con manejo de excepciones `try / catch`.
-     - `src/modules/validation.js`: Validación en cliente de campos con retroalimentación visual en el DOM (sin `alert()`).
-     - `src/modules/ui.js`: Renderizado dinámico de tarjetas con `Array.prototype.map()`, template literals y actualización del contador.
-     - `src/modules/mockData.js`: Semilla inicial de proyectos demostrativos.
-     - `src/main.js`: Orquestador principal de eventos y ciclo de vida de la aplicación.
-2. **Diseño y Maquetación CSS Moderna:**
-   - Variables CSS centralizadas en `:root` para colores, tipografía, radios y sombras.
-   - Alineación y distribución con **Flexbox** en cabecera, barra de navegación, hero y botones.
-   - Galería de tarjetas responsiva basada en **CSS Grid** (`repeat(auto-fill, minmax(320px, 1fr))`).
-   - Estados visuales interactivos: hover en tarjetas, badges para roles/tecnologías y efecto `pulse` en el contador.
-3. **Captura y Validación Visual de Formulario:**
-   - Formulario semántico con 5 campos de captura (Título, Categoría, Tecnologías, Enlace y Descripción).
-   - Control del evento `submit` con `e.preventDefault()` para evitar recargas del navegador.
-   - Feedback visual en tiempo real en el DOM ante campos vacíos o inválidos, indicando mensajes específicos y resaltando bordes en rojo.
-   - Notificación visual de éxito (banner verde) tras un registro exitoso.
-4. **Renderizado Dinámico y Persistencia Inicial:**
-   - Renderizado dinámico de tarjetas en el DOM mediante el método `.map()` y template literals.
-   - Guardado automático e inmediato en `LocalStorage` (`JSON.stringify`).
-   - Recuperación al recargar (`F5`) o abrir una nueva sesión (`JSON.parse`).
-   - Contador de proyectos activo en tiempo real (`updateProjectCounter`).
-   - Soporte para eliminación individual de proyectos y botón para restaurar la semilla inicial.
+1. **Persistencia Consolidada y Manejo Seguro de JSON (`src/modules/storage.js`):**
+   - Operaciones `loadProjects`, `saveProjects`, `createProjectRecord`, `updateProjectRecord`, `deleteProjectRecord`, `mergeExternalProjects` y `resetToSeedProjects`.
+   - Protección integral con `try / catch` frente a datos corruptos en `localStorage` o límites de cuota, con migración transparente desde Avance 1 (`v1` → `v2`).
+   - Persistencia del estado de búsqueda, filtros y ordenamiento de la sesión en `sessionStorage` (`loadFilterState`, `saveFilterState`).
+2. **Consumo Asíncrono de Mock API (`src/modules/api.js`):**
+   - Integración con `https://jsonplaceholder.typicode.com/posts` usando `fetch()` y `async / await`.
+   - Control de tiempo de espera mediante `AbortController`, validación de `response.ok` y transformación limpia de registros externos evitando duplicados.
+   - Estados visuales dedicados en la interfaz: esqueletos animados de carga (*skeletons*), banner de estado asíncrono con botón de **Reintentar** ante fallos de red y notificación de sincronización.
+3. **Ciclo CRUD Completo y Sin Alertas Bloqueantes:**
+   - **Create:** Formulario semántico con validación en tiempo real en el DOM (`src/modules/validation.js`), sin `alert()`.
+   - **Read:** Renderizado dinámico con `.map()` y *template literals* en tarjetas CSS Grid, además de barra de métricas KPI (Total, Completados, En Progreso, Mostrando).
+   - **Update:** Modal accesible de edición completa (`#edit-modal`) reutilizando el módulo de validación, más botón de cambio rápido de estado cíclico (`Planeado` → `En Progreso` → `Completado`) directamente en cada tarjeta.
+   - **Delete:** Modal de confirmación no bloqueante en el DOM (`#delete-modal`) antes de eliminar un registro.
+4. **Búsqueda y Filtrado Dinámico (`src/main.js`):**
+   - Búsqueda en tiempo real por título, descripción, categoría o tecnologías usando `.filter()`.
+   - Filtros combinables por categoría, estado y ordenamiento (`más recientes`, `más antiguos`, `título A-Z`), con estado vacío diferenciado cuando no hay coincidencias y botón de reinicio rápido.
+5. **Diseño Visual Pulido y Responsivo (`src/styles/style.css`):**
+   - Variables CSS en `:root`, cabecera fija con *glassmorphism*, fondo con retícula sutil en Hero, franjas de color por estado en tarjetas, badges semánticos, notificaciones *toast* flotantes y diseño adaptable a escritorio, tablet y móvil sin desbordamiento horizontal.
 
 ---
 
@@ -51,19 +45,20 @@ La aplicación ha sido desarrollada utilizando estándares modernos de desarroll
 ```text
 Portafolio_Personal_Interactivo/
 ├── .gitignore
-├── index.html               # Estructura semántica HTML5 (<header>, <nav>, <main>, <section>, <form>, <footer>)
-├── package.json             # Configuración del proyecto, scripts y dependencias de Vite
-├── README.md                # Documentación oficial de arquitectura y ejecución
-├── vite.config.js           # Configuración del bundler Vite (servidor, puertos, build)
+├── index.html               # HTML5 semántico + formularios, filtros y modales CRUD
+├── package.json             # Dependencias y scripts de Vite
+├── README.md                # Documentación técnica y guía de ejecución
+├── vite.config.js           # Configuración del servidor Vite y build de producción
 └── src/
-    ├── main.js              # Script principal y orquestador de eventos
+    ├── main.js              # Orquestación de estado, filtros .filter(), CRUD y eventos
     ├── modules/
-    │   ├── mockData.js      # Datos semilla iniciales del portafolio
-    │   ├── storage.js       # Persistencia en LocalStorage con try/catch
-    │   ├── ui.js            # Renderizado dinámico con .map() y contador
-    │   └── validation.js    # Reglas de validación y feedback visual en DOM
+    │   ├── api.js           # Consumo asíncrono (fetch + async/await) de JSONPlaceholder
+    │   ├── mockData.js      # Proyectos semilla iniciales y URL del repositorio
+    │   ├── storage.js       # Persistencia LocalStorage/SessionStorage con try/catch
+    │   ├── ui.js            # Renderizado .map(), skeletons, KPIs, banners y toasts
+    │   └── validation.js    # Validación reutilizable para formularios de alta y edición
     └── styles/
-        └── style.css        # Variables en :root, Flexbox, CSS Grid y microinteracciones
+        └── style.css        # Variables :root, Flexbox, CSS Grid, estados y responsividad
 ```
 
 ---
@@ -71,13 +66,14 @@ Portafolio_Personal_Interactivo/
 ## 🛠️ 4. Instrucciones de Instalación y Ejecución
 
 ### Prerrequisitos
-- **Node.js** (versión 18.x o superior recomendada).
+- **Node.js** (versión 18.x o superior).
 - Gestor de paquetes **npm** (v9 o superior).
 
 ### Pasos de ejecución local
 
-1. **Abrir la terminal en la carpeta del proyecto:**
+1. **Clonar el repositorio o abrir la carpeta del proyecto:**
    ```bash
+   git clone https://github.com/CesarP-Prado/Portafolio_Personal_Interactivo.git
    cd Portafolio_Personal_Interactivo
    ```
 
@@ -90,35 +86,16 @@ Portafolio_Personal_Interactivo/
    ```bash
    npm run dev
    ```
-   *La terminal mostrará la URL local (por defecto `http://localhost:5174/` o `http://localhost:5173/`). Abre ese enlace en tu navegador.*
+   *Abre en tu navegador el enlace local indicado por Vite (por defecto `http://localhost:5174/`).*
 
-4. **Compilar para producción (Build):**
+4. **Compilar para producción y previsualizar:**
    ```bash
    npm run build
-   ```
-   *Genera los archivos optimizados y minificados en el directorio `dist/`.*
-
-5. **Previsualizar la compilación de producción:**
-   ```bash
    npm run preview
    ```
 
 ---
 
-## 🔗 5. Enlace al Repositorio de GitHub
+## 🔗 5. Enlace al Repositorio Público en GitHub
 
-El repositorio público en GitHub se encuentra alojado en:
-👉 **[https://github.com/CesarPrado/Portafolio_Personal_Interactivo](https://github.com/CesarPrado/Portafolio_Personal_Interactivo)**
-
-*(Para subir los cambios locales por primera vez, ejecuta en tu terminal:)*
-```bash
-git remote add origin https://github.com/CesarPrado/Portafolio_Personal_Interactivo.git
-git branch -M main
-git push -u origin main
-```
-
----
-
-## 📄 6. Conclusión y Aprendizajes
-
-El desarrollo de este primer avance me permitió consolidar los fundamentos de la arquitectura moderna en Frontend. La separación de responsabilidades en módulos ES6 nativos no solo mantiene el código limpio y legible, sino que facilita la escalabilidad hacia el Avance 2 (donde se incorporarán operaciones CRUD avanzadas y consumo de APIs asíncronas). Asimismo, la combinación de CSS Grid y Flexbox demuestra ser la solución estándar para maquetar interfaces responsivas de alto impacto visual sin depender de bibliotecas externas.
+👉 **[https://github.com/CesarP-Prado/Portafolio_Personal_Interactivo](https://github.com/CesarP-Prado/Portafolio_Personal_Interactivo)**

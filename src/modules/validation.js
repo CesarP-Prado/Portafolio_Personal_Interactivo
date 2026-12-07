@@ -1,138 +1,156 @@
 /**
- * Módulo de validación de entradas de usuario
- * Muestra y limpia mensajes de error visuales en el DOM (sin alert())
+ * Módulo de validación reutilizable para formularios de creación y edición.
+ * Muestra errores visuales directamente en el DOM sin usar alert().
  */
+import { REPO_URL } from './mockData.js';
+
+const VALID_STATUSES = ['En Progreso', 'Completado', 'Planeado'];
 
 /**
- * Valida los datos del formulario de nuevo proyecto
- * @param {HTMLFormElement} formElement 
- * @returns {{isValid: boolean, errors: Object, data: Object}}
+ * Valida un diccionario plano de valores de proyecto.
+ * @param {Object} rawValues
+ * @returns {{ isValid: boolean, errors: Object, data: Object }}
  */
-export function validateProjectForm(formElement) {
+export function validateProjectValues(rawValues) {
   const errors = {};
 
-  const titleInput = formElement.querySelector('#project-title');
-  const categorySelect = formElement.querySelector('#project-category');
-  const techInput = formElement.querySelector('#project-tech');
-  const descTextarea = formElement.querySelector('#project-desc');
-  const urlInput = formElement.querySelector('#project-url');
+  const title = (rawValues.title || '').trim();
+  const category = (rawValues.category || '').trim();
+  const status = (rawValues.status || 'En Progreso').trim();
+  const techRaw = (rawValues.technologies || '').trim();
+  const description = (rawValues.description || '').trim();
+  const demoUrl = (rawValues.demoUrl || '').trim();
 
-  const title = titleInput ? titleInput.value.trim() : '';
-  const category = categorySelect ? categorySelect.value.trim() : '';
-  const techRaw = techInput ? techInput.value.trim() : '';
-  const description = descTextarea ? descTextarea.value.trim() : '';
-  const demoUrl = urlInput ? urlInput.value.trim() : '';
-
-  // 1. Validación de Título
   if (!title) {
     errors.title = 'El título del proyecto es obligatorio.';
   } else if (title.length < 4) {
     errors.title = 'El título debe tener al menos 4 caracteres.';
   }
 
-  // 2. Validación de Categoría
   if (!category) {
     errors.category = 'Selecciona una categoría válida para el proyecto.';
   }
 
-  // 3. Validación de Tecnologías
-  if (!techRaw) {
-    errors.technologies = 'Ingresa al menos una tecnología separada por comas.';
+  if (!VALID_STATUSES.includes(status)) {
+    errors.status = 'Selecciona un estado válido.';
   }
 
-  // 4. Validación de Descripción
-  if (!description) {
-    errors.description = 'La descripción del proyecto es obligatoria.';
-  } else if (description.length < 15) {
-    errors.description = 'La descripción debe tener al menos 15 caracteres explicativos.';
-  }
-
-  // 5. Validación opcional de URL
-  if (demoUrl) {
-    const urlPattern = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/i;
-    if (!urlPattern.test(demoUrl)) {
-      errors.demoUrl = 'Ingresa una URL válida (ej. https://github.com/usuario/repo).';
-    }
-  }
-
-  const isValid = Object.keys(errors).length === 0;
-
-  // Procesar arreglo de tecnologías limpias
   const technologies = techRaw
     ? techRaw.split(',').map(t => t.trim()).filter(Boolean)
     : [];
 
+  if (technologies.length === 0) {
+    errors.technologies = 'Ingresa al menos una tecnología separada por comas.';
+  }
+
+  if (!description) {
+    errors.description = 'La descripción técnica es obligatoria.';
+  } else if (description.length < 15) {
+    errors.description = 'La descripción debe tener al menos 15 caracteres.';
+  }
+
+  if (demoUrl) {
+    const urlPattern = /^https?:\/\/[^\s/$.?#].[^\s]*$/i;
+    if (!urlPattern.test(demoUrl)) {
+      errors.demoUrl = 'Ingresa una URL completa que inicie con http:// o https://.';
+    }
+  }
+
+  const today = new Date().toISOString().split('T')[0];
+
   return {
-    isValid,
+    isValid: Object.keys(errors).length === 0,
     errors,
     data: {
-      id: `proj-${Date.now()}`,
+      id: rawValues.id || `proj-${Date.now()}`,
       title,
       category,
+      status,
       technologies,
       description,
-      demoUrl: demoUrl || 'https://github.com/CesarPrado',
-      featured: false,
-      createdAt: new Date().toISOString().split('T')[0]
+      demoUrl: demoUrl || REPO_URL,
+      source: rawValues.source || 'local',
+      createdAt: rawValues.createdAt || today,
+      updatedAt: today
     }
   };
 }
 
 /**
- * Renderiza los errores visuales en los contenedores del DOM
- * @param {HTMLFormElement} formElement 
- * @param {Object} errors 
+ * Extrae valores de un formulario usando un prefijo de ID ('project' o 'edit').
+ * @param {HTMLFormElement} formElement
+ * @param {string} prefix
+ * @returns {{ isValid: boolean, errors: Object, data: Object }}
  */
-export function renderFormErrors(formElement, errors) {
-  // Limpiar errores previos
+export function validateProjectForm(formElement, prefix = 'project') {
+  const getVal = suffix => {
+    const el = formElement.querySelector(`#${prefix}-${suffix}`);
+    return el ? el.value : '';
+  };
+
+  return validateProjectValues({
+    id: prefix === 'edit' ? getVal('project-id') : undefined,
+    title: getVal('title'),
+    category: getVal('category'),
+    status: getVal('status'),
+    technologies: getVal('tech'),
+    demoUrl: getVal('url'),
+    description: getVal('desc')
+  });
+}
+
+function getFieldSelectors(prefix) {
+  return {
+    title: { input: `#${prefix}-title`, error: `#error-${prefix}-title` },
+    category: { input: `#${prefix}-category`, error: `#error-${prefix}-category` },
+    status: { input: `#${prefix}-status`, error: `#error-${prefix}-status` },
+    technologies: { input: `#${prefix}-tech`, error: `#error-${prefix}-tech` },
+    description: { input: `#${prefix}-desc`, error: `#error-${prefix}-desc` },
+    demoUrl: { input: `#${prefix}-url`, error: `#error-${prefix}-url` }
+  };
+}
+
+/**
+ * Renderiza los errores visuales debajo de cada campo y en el banner del formulario.
+ * @param {HTMLFormElement} formElement
+ * @param {Object} errors
+ * @param {string} prefix
+ */
+export function renderFormErrors(formElement, errors, prefix = 'project') {
   clearFormErrors(formElement);
+  const map = getFieldSelectors(prefix);
 
-  // Mapeo campo -> selector de mensaje de error
-  const fieldErrorMap = {
-    title: '#error-project-title',
-    category: '#error-project-category',
-    technologies: '#error-project-tech',
-    description: '#error-project-desc',
-    demoUrl: '#error-project-url'
-  };
-
-  const inputMap = {
-    title: '#project-title',
-    category: '#project-category',
-    technologies: '#project-tech',
-    description: '#project-desc',
-    demoUrl: '#project-url'
-  };
-
-  // Asignar mensajes de error e indicar borde de error
   Object.entries(errors).forEach(([field, message]) => {
-    const errorContainer = formElement.querySelector(fieldErrorMap[field]);
-    const inputElement = formElement.querySelector(inputMap[field]);
+    const selectors = map[field];
+    if (!selectors) return;
 
-    if (errorContainer) {
-      errorContainer.textContent = message;
-      errorContainer.classList.add('visible');
+    const errorEl = formElement.querySelector(selectors.error);
+    const inputEl = formElement.querySelector(selectors.input);
+
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.classList.add('visible');
     }
-
-    if (inputElement) {
-      inputElement.classList.add('input-invalid');
-      inputElement.setAttribute('aria-invalid', 'true');
+    if (inputEl) {
+      inputEl.classList.add('input-invalid');
+      inputEl.setAttribute('aria-invalid', 'true');
     }
   });
 
-  // Mensaje de alerta general en el formulario
-  const globalAlert = formElement.querySelector('#form-global-feedback');
+  const feedbackId = prefix === 'edit' ? '#edit-global-feedback' : '#form-global-feedback';
+  const globalAlert = formElement.querySelector(feedbackId);
   if (globalAlert) {
-    globalAlert.textContent = 'Por favor corrige los campos marcados en rojo antes de continuar.';
+    globalAlert.textContent = 'Por favor corrige los campos marcados en rojo antes de guardar.';
     globalAlert.className = 'form-feedback feedback-error visible';
   }
 }
 
 /**
- * Limpia los errores visuales del formulario
- * @param {HTMLFormElement} formElement 
+ * Limpia los errores visuales de un formulario.
+ * @param {HTMLFormElement} formElement
  */
 export function clearFormErrors(formElement) {
+  if (!formElement) return;
   formElement.querySelectorAll('.error-message').forEach(el => {
     el.textContent = '';
     el.classList.remove('visible');
@@ -143,17 +161,16 @@ export function clearFormErrors(formElement) {
     el.removeAttribute('aria-invalid');
   });
 
-  const globalAlert = formElement.querySelector('#form-global-feedback');
-  if (globalAlert) {
-    globalAlert.textContent = '';
-    globalAlert.className = 'form-feedback';
-  }
+  formElement.querySelectorAll('.form-feedback').forEach(el => {
+    el.textContent = '';
+    el.className = 'form-feedback';
+  });
 }
 
 /**
- * Muestra mensaje de éxito en el formulario
- * @param {HTMLFormElement} formElement 
- * @param {string} message 
+ * Muestra retroalimentación de éxito dentro del formulario.
+ * @param {HTMLFormElement} formElement
+ * @param {string} message
  */
 export function showFormSuccess(formElement, message) {
   clearFormErrors(formElement);
@@ -161,10 +178,8 @@ export function showFormSuccess(formElement, message) {
   if (globalAlert) {
     globalAlert.textContent = message;
     globalAlert.className = 'form-feedback feedback-success visible';
-
-    // Ocultar mensaje después de 4 segundos
     setTimeout(() => {
       globalAlert.classList.remove('visible');
-    }, 4000);
+    }, 4500);
   }
 }

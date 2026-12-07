@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cesar Prado | Portafolio Personal Interactivo</title>
-  <meta name="description" content="Portafolio personal interactivo y modular desarrollado con HTML5 semántico, CSS moderno (Flexbox y Grid) y JavaScript Vanilla ES6+ empaquetado con Vite.">
+  <title>Cesar Prado | Portafolio Interactivo — Gestión Dinámica</title>
+  <meta name="description" content="Portafolio personal interactivo y gestor dinámico de proyectos desarrollado con HTML5 semántico, CSS moderno (Flexbox y Grid), Vite y JavaScript ES6+ con CRUD completo, filtros y consumo asíncrono.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
@@ -16,20 +16,20 @@
     <div class="container header-container">
       <div class="brand">
         <span class="brand-badge">CESUN 08IDESVA</span>
-        <h1 class="brand-title">Cesar Prado <span>/ Dev</span></h1>
+        <a href="#about" class="brand-title">Cesar Prado <span>/ DevHub</span></a>
       </div>
       <nav class="main-nav" aria-label="Navegación principal">
         <ul class="nav-list">
           <li><a href="#about" class="nav-link">Sobre Mí</a></li>
-          <li><a href="#form-section" class="nav-link">Gestionar Proyectos</a></li>
-          <li><a href="#projects" class="nav-link">Galería</a></li>
+          <li><a href="#form-section" class="nav-link">Nuevo Proyecto</a></li>
+          <li><a href="#projects" class="nav-link">Galería &amp; CRUD</a></li>
           <li><a href="#contact" class="nav-link">Contacto</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <a href="https://github.com/CesarPrado" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span>GitHub</span>
+        <a href="https://github.com/CesarP-Prado/Portafolio_Personal_Interactivo" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>Repositorio</span>
         </a>
       </div>
     </div>
@@ -39,42 +39,49 @@
   <main>
     <!-- SECCIÓN HERO / SOBRE MÍ -->
     <section id="about" class="section hero-section">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
       <div class="container hero-container">
         <div class="hero-content">
           <div class="status-indicator">
-            <span class="status-dot"></span> Disponible para nuevos proyectos FrontEnd
+            <span class="status-dot"></span>
+            <span>Avance 2 &bull; CRUD Completo, Asincronía &amp; LocalStorage</span>
           </div>
-          <h2 class="hero-title">Ingeniería en Desarrollo de Software & Arquitectura Web</h2>
+          <h1 class="hero-title">Ingeniería Web Modular &amp; Gestión Dinámica de Proyectos</h1>
           <p class="hero-description">
-            Bienvenido al avance de mi portafolio interactivo para la materia <strong>Desarrollo de Software Frontend I</strong>. 
-            Esta aplicación demuestra el uso de <strong>Vite</strong>, módulos ES6 nativos, maquetación semántica y persistencia en <strong>LocalStorage</strong> para la gestión dinámica de proyectos.
+            Evolución de mi portafolio profesional para <strong>Desarrollo de Software Frontend I</strong>.
+            Integra persistencia blindada en <strong>LocalStorage</strong> y <strong>SessionStorage</strong>, consumo asíncrono mediante <strong>Fetch API</strong> (JSONPlaceholder), operaciones <strong>CRUD</strong> completas y búsqueda multicriterio en tiempo real.
           </p>
           <div class="hero-tags">
             <span class="tag">HTML5 Semántico</span>
-            <span class="tag">CSS Grid & Flexbox</span>
-            <span class="tag">JavaScript ES6+</span>
-            <span class="tag">Vite Modular</span>
-            <span class="tag">LocalStorage</span>
+            <span class="tag">CSS Grid &amp; Flexbox</span>
+            <span class="tag">ES6+ Modules</span>
+            <span class="tag">Fetch + Async/Await</span>
+            <span class="tag">CRUD + Try/Catch</span>
           </div>
           <div class="hero-cta">
-            <a href="#form-section" class="btn btn-primary">Registrar Proyecto</a>
-            <a href="#projects" class="btn btn-secondary">Explorar Galería</a>
+            <a href="#form-section" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Registrar Proyecto</span>
+            </a>
+            <a href="#projects" class="btn btn-secondary">Explorar y Filtrar Galería</a>
           </div>
         </div>
+
         <div class="hero-card-preview">
           <div class="code-badge">
             <div class="code-header">
               <span class="dot red"></span>
               <span class="dot yellow"></span>
               <span class="dot green"></span>
-              <span class="code-filename">portfolio.config.js</span>
+              <span class="code-filename">avance2.architecture.js</span>
             </div>
-            <pre><code>const student = {
-  name: "Cesar Enrique Prado Prado",
-  degree: "Ing. en Desarrollo de Software",
-  term: "8vo Cuatrimestre",
-  group: "08IDESVA",
-  stack: ["ES6", "Vite", "CSS Grid", "Flexbox"]
+            <pre><code>export const portfolioApp = {
+  student: "Cesar Enrique Prado Prado",
+  group: "08IDESVA • CESUN Universidad",
+  persistence: ["localStorage", "sessionStorage"],
+  asyncSource: "JSONPlaceholder (fetch + await)",
+  operations: ["Create", "Read", "Update", "Delete"],
+  filters: ["search", "category", "status", "sort"]
 };</code></pre>
           </div>
         </div>
@@ -85,16 +92,15 @@
     <section id="form-section" class="section form-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Captura y Validación</span>
+          <span class="section-tag">Operación Create &amp; Validación</span>
           <h2 class="section-title">Registrar Nuevo Proyecto</h2>
           <p class="section-subtitle">
-            Ingresa los detalles del proyecto a continuación. Los campos son validados en JavaScript en tiempo real y persistidos en el almacenamiento local de tu navegador.
+            Captura un proyecto con su estado actual. Toda la validación se procesa en el DOM sin ventanas emergentes bloqueantes y se guarda de inmediato en <code>LocalStorage</code>.
           </p>
         </div>
 
         <div class="form-wrapper">
           <form id="project-form" class="project-form" novalidate>
-            <!-- Banner global de retroalimentación visual -->
             <div id="form-global-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
 
             <div class="form-grid">
@@ -103,12 +109,12 @@
                 <label for="project-title" class="form-label">
                   Título del Proyecto <span class="required">*</span>
                 </label>
-                <input 
-                  type="text" 
-                  id="project-title" 
-                  name="title" 
-                  class="form-control" 
-                  placeholder="Ej: Dashboard de Métricas y Rendimiento" 
+                <input
+                  type="text"
+                  id="project-title"
+                  name="title"
+                  class="form-control"
+                  placeholder="Ej: Plataforma de Analítica en Tiempo Real"
                   required
                 >
                 <span id="error-project-title" class="error-message" role="alert"></span>
@@ -122,7 +128,7 @@
                 <select id="project-category" name="category" class="form-control" required>
                   <option value="">-- Selecciona una categoría --</option>
                   <option value="Frontend">Frontend UI/UX</option>
-                  <option value="Backend">Backend & APIs</option>
+                  <option value="Backend">Backend &amp; APIs</option>
                   <option value="FullStack">FullStack Moderno</option>
                   <option value="Ingeniería de Software">Ingeniería de Software / Calidad</option>
                   <option value="Móvil">Desarrollo Móvil</option>
@@ -130,62 +136,74 @@
                 <span id="error-project-category" class="error-message" role="alert"></span>
               </div>
 
-              <!-- Campo 3: Tecnologías -->
+              <!-- Campo 3: Estado -->
+              <div class="form-group">
+                <label for="project-status" class="form-label">
+                  Estado del Proyecto <span class="required">*</span>
+                </label>
+                <select id="project-status" name="status" class="form-control" required>
+                  <option value="En Progreso">En Progreso</option>
+                  <option value="Completado">Completado</option>
+                  <option value="Planeado">Planeado</option>
+                </select>
+                <span id="error-project-status" class="error-message" role="alert"></span>
+              </div>
+
+              <!-- Campo 4: Tecnologías -->
               <div class="form-group">
                 <label for="project-tech" class="form-label">
                   Tecnologías Utilizadas <span class="required">*</span>
                 </label>
-                <input 
-                  type="text" 
-                  id="project-tech" 
-                  name="technologies" 
-                  class="form-control" 
-                  placeholder="Ej: Vite, CSS Grid, ES6, LocalStorage (separadas por coma)" 
+                <input
+                  type="text"
+                  id="project-tech"
+                  name="technologies"
+                  class="form-control"
+                  placeholder="Ej: Vite, CSS Grid, Fetch API, ES6"
                   required
                 >
                 <span id="error-project-tech" class="error-message" role="alert"></span>
               </div>
 
-              <!-- Campo 4: URL de Proyecto o Repositorio -->
-              <div class="form-group">
+              <!-- Campo 5: URL -->
+              <div class="form-group full-width">
                 <label for="project-url" class="form-label">
                   Enlace al Repositorio / Demo (Opcional)
                 </label>
-                <input 
-                  type="url" 
-                  id="project-url" 
-                  name="demoUrl" 
-                  class="form-control" 
-                  placeholder="https://github.com/CesarPrado/mi-proyecto"
+                <input
+                  type="url"
+                  id="project-url"
+                  name="demoUrl"
+                  class="form-control"
+                  placeholder="https://github.com/CesarP-Prado/Portafolio_Personal_Interactivo"
                 >
                 <span id="error-project-url" class="error-message" role="alert"></span>
               </div>
 
-              <!-- Campo 5: Descripción -->
+              <!-- Campo 6: Descripción -->
               <div class="form-group full-width">
                 <label for="project-desc" class="form-label">
                   Descripción Técnica del Proyecto <span class="required">*</span>
                 </label>
-                <textarea 
-                  id="project-desc" 
-                  name="description" 
-                  class="form-control" 
-                  rows="4" 
-                  placeholder="Describe el objetivo, la arquitectura implementada y los retos técnicos superados..."
+                <textarea
+                  id="project-desc"
+                  name="description"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Describe el objetivo, arquitectura, consumo de datos o retos técnicos resueltos..."
                   required
                 ></textarea>
                 <span id="error-project-desc" class="error-message" role="alert"></span>
               </div>
             </div>
 
-            <!-- Botones de Acción del Formulario (Flexbox) -->
             <div class="form-actions">
               <button type="submit" class="btn btn-primary" id="btn-submit-project">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                <span>Guardar y Publicar en Portafolio</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                <span>Guardar en Portafolio</span>
               </button>
               <button type="reset" class="btn btn-secondary" id="btn-reset-form">
-                <span>Limpiar Formulario</span>
+                <span>Limpiar Campos</span>
               </button>
             </div>
           </form>
@@ -193,30 +211,96 @@
       </div>
     </section>
 
-    <!-- SECCIÓN GALERÍA DE PROYECTOS (CSS GRID) -->
+    <!-- SECCIÓN GALERÍA, FILTRADO, ASINCRONÍA Y CRUD (CSS GRID) -->
     <section id="projects" class="section projects-section">
       <div class="container">
         <div class="section-header-flex">
           <div>
-            <span class="section-tag">Galería Dinámica</span>
-            <h2 class="section-title">Proyectos Destacados</h2>
+            <span class="section-tag">Gestión Dinámica &amp; Asincronía</span>
+            <h2 class="section-title">Tablero de Proyectos</h2>
             <p class="section-subtitle">
-              Renderizado dinámico mediante JavaScript con método <code>.map()</code> y tarjetas responsivas CSS Grid.
+              Filtra con <code>.filter()</code>, sincroniza registros externos vía <code>fetch()</code> y ejecuta edición, cambio de estado o eliminación en tiempo real.
             </p>
           </div>
-          <!-- Contador visible de registros -->
-          <div class="counter-badge-box">
-            <span class="counter-label">Total de Proyectos:</span>
-            <span id="projects-counter" class="counter-number">0</span>
-            <button id="btn-restore-seeds" class="btn btn-outline btn-sm" title="Restablecer proyectos demostrativos">
-              ↻ Restaurar Semilla
+          <div class="header-toolbar-actions">
+            <button type="button" id="btn-fetch-api" class="btn btn-accent">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <span>Sincronizar Mock API</span>
+            </button>
+            <button type="button" id="btn-restore-seeds" class="btn btn-secondary btn-sm-pad" title="Restablecer proyectos semilla">
+              <span>↻ Restaurar Semilla</span>
             </button>
           </div>
         </div>
 
-        <!-- Grid de Tarjetas (CSS Grid repeat(auto-fill, minmax(...))) -->
+        <!-- Barra de Métricas KPI (CSS Grid / Flexbox) -->
+        <div class="kpi-grid" aria-label="Resumen de métricas del portafolio">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Registrados</span>
+            <strong id="kpi-total" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-completed">
+            <span class="kpi-label">Completados</span>
+            <strong id="kpi-completed" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-progress">
+            <span class="kpi-label">En Progreso</span>
+            <strong id="kpi-progress" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-visible">
+            <span class="kpi-label">Mostrando Ahora</span>
+            <strong id="projects-counter" class="kpi-value">0</strong>
+          </div>
+        </div>
+
+        <!-- Barra de Búsqueda y Filtros Dinámicos -->
+        <div class="filter-toolbar" role="search" aria-label="Buscar y filtrar proyectos">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input
+              type="search"
+              id="search-input"
+              class="form-control search-input"
+              placeholder="Buscar por título, descripción o tecnología (ej. Vite, REST)..."
+              aria-label="Buscar proyectos"
+            >
+          </div>
+
+          <div class="filter-controls">
+            <select id="filter-category" class="form-control filter-select" aria-label="Filtrar por categoría">
+              <option value="all">Todas las categorías</option>
+              <option value="Frontend">Frontend</option>
+              <option value="Backend">Backend</option>
+              <option value="FullStack">FullStack</option>
+              <option value="Ingeniería de Software">Ingeniería de Software</option>
+              <option value="Móvil">Móvil</option>
+            </select>
+
+            <select id="filter-status" class="form-control filter-select" aria-label="Filtrar por estado">
+              <option value="all">Todos los estados</option>
+              <option value="Completado">Completado</option>
+              <option value="En Progreso">En Progreso</option>
+              <option value="Planeado">Planeado</option>
+            </select>
+
+            <select id="sort-projects" class="form-control filter-select" aria-label="Ordenar proyectos">
+              <option value="newest">Más recientes primero</option>
+              <option value="oldest">Más antiguos primero</option>
+              <option value="title-asc">Título (A - Z)</option>
+            </select>
+
+            <button type="button" id="btn-clear-filters" class="btn btn-ghost btn-sm" title="Reiniciar búsqueda y filtros">
+              Limpiar Filtros
+            </button>
+          </div>
+        </div>
+
+        <!-- Banner de Estado Asíncrono (Loading / Error / Success) -->
+        <div id="api-status-banner" class="api-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Grid de Tarjetas (CSS Grid repeat(auto-fill, minmax(320px, 1fr))) -->
         <div id="projects-grid" class="projects-grid" aria-live="polite">
-          <!-- Las tarjetas se inyectan dinámicamente mediante ui.js -->
+          <!-- Tarjetas o esqueletos de carga renderizados por ui.js -->
         </div>
       </div>
     </section>
@@ -225,14 +309,14 @@
     <section id="contact" class="section contact-section">
       <div class="container contact-container">
         <div class="contact-box">
-          <h2 class="section-title">¿Tienes un proyecto en mente?</h2>
+          <h2 class="section-title">Información Académica y Contacto</h2>
           <p class="section-subtitle">
             Cesar Enrique Prado Prado — Estudiante de 8vo Cuatrimestre de Ingeniería en Desarrollo de Software en CESUN Universidad.
           </p>
           <div class="contact-details">
-            <span class="contact-item">📧 <strong>Correo:</strong> 2402230132@cesunbc.edu.mx</span>
-            <span class="contact-item">🎓 <strong>Matrícula:</strong> 2402230132</span>
-            <span class="contact-item">📍 <strong>Campus:</strong> CESUN Universidad, Tijuana B.C.</span>
+            <span class="contact-item"><strong>Correo:</strong> 2402230132@cesunbc.edu.mx</span>
+            <span class="contact-item"><strong>Matrícula:</strong> 2402230132</span>
+            <span class="contact-item"><strong>Campus:</strong> CESUN Universidad, Tijuana B.C.</span>
           </div>
         </div>
       </div>
@@ -246,10 +330,109 @@
         &copy; 2026 <strong>Cesar Enrique Prado Prado</strong> — Desarrollo de Software Frontend I | CESUN Universidad.
       </p>
       <p class="footer-meta">
-        Semana 5 &bull; Avance 1: Creación de un Portafolio Personal Interactivo &bull; Grupo 08IDESVA
+        Semana 6 &bull; Avance 2: Persistencia Consolidada, Asincronía y Operaciones CRUD &bull; Grupo 08IDESVA
       </p>
     </div>
   </footer>
+
+  <!-- MODAL DE EDICIÓN DE PROYECTO (CRUD - UPDATE) -->
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-tag">Operación Update</span>
+          <h3 id="edit-modal-title" class="modal-title">Editar Proyecto</h3>
+        </div>
+        <button type="button" id="btn-close-edit-modal" class="btn-icon-close" aria-label="Cerrar modal de edición">
+          &times;
+        </button>
+      </div>
+
+      <form id="edit-project-form" novalidate>
+        <input type="hidden" id="edit-project-id" name="id">
+        <div id="edit-global-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-title" class="form-label">Título del Proyecto <span class="required">*</span></label>
+            <input type="text" id="edit-title" name="title" class="form-control" required>
+            <span id="error-edit-title" class="error-message" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-category" class="form-label">Categoría / Rol <span class="required">*</span></label>
+            <select id="edit-category" name="category" class="form-control" required>
+              <option value="">-- Selecciona una categoría --</option>
+              <option value="Frontend">Frontend UI/UX</option>
+              <option value="Backend">Backend &amp; APIs</option>
+              <option value="FullStack">FullStack Moderno</option>
+              <option value="Ingeniería de Software">Ingeniería de Software / Calidad</option>
+              <option value="Móvil">Desarrollo Móvil</option>
+            </select>
+            <span id="error-edit-category" class="error-message" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-status" class="form-label">Estado <span class="required">*</span></label>
+            <select id="edit-status" name="status" class="form-control" required>
+              <option value="En Progreso">En Progreso</option>
+              <option value="Completado">Completado</option>
+              <option value="Planeado">Planeado</option>
+            </select>
+            <span id="error-edit-status" class="error-message" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-tech" class="form-label">Tecnologías <span class="required">*</span></label>
+            <input type="text" id="edit-tech" name="technologies" class="form-control" required>
+            <span id="error-edit-tech" class="error-message" role="alert"></span>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="edit-url" class="form-label">Enlace al Repositorio / Demo</label>
+            <input type="url" id="edit-url" name="demoUrl" class="form-control">
+            <span id="error-edit-url" class="error-message" role="alert"></span>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="edit-desc" class="form-label">Descripción Técnica <span class="required">*</span></label>
+            <textarea id="edit-desc" name="description" class="form-control" rows="3" required></textarea>
+            <span id="error-edit-desc" class="error-message" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-edit" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" id="btn-save-edit" class="btn btn-primary">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN DE ELIMINACIÓN (CRUD - DELETE) -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <span class="section-tag tag-danger">Confirmar Eliminación</span>
+          <h3 id="delete-modal-title" class="modal-title">¿Eliminar este proyecto?</h3>
+        </div>
+        <button type="button" id="btn-close-delete-modal" class="btn-icon-close" aria-label="Cerrar confirmación">
+          &times;
+        </button>
+      </div>
+      <p class="modal-body-text">
+        Estás a punto de eliminar <strong id="delete-project-name"></strong>. Esta acción actualizará de inmediato el almacenamiento local del navegador.
+      </p>
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-delete" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">Sí, Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- SCRIPT MODULAR ES6 EMPAQUETADO CON VITE -->
   <script type="module" src="/src/main.js"></script>
