@@ -17,7 +17,7 @@ const DEFAULT_FILTERS = {
 };
 
 /**
- * Normaliza un registro de proyecto para asegurar campos requeridos en Avance 2.
+ * Normaliza un registro de proyecto para asegurar campos requeridos del modelo.
  * @param {Object} item
  * @returns {Object|null}
  */

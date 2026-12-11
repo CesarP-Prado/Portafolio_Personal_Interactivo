@@ -1,5 +1,5 @@
 /**
- * Entrada principal de la aplicación (JavaScript ES6+ modular — Avance 2)
+ * Entrada principal de la aplicación (JavaScript ES6+ modular — Proyecto Final)
  * Orquesta CRUD completo, filtros dinámicos (.filter), consumo asíncrono (fetch)
  * y persistencia consolidada en LocalStorage + SessionStorage.
  */
@@ -34,6 +34,7 @@ let currentProjects = [];
 let filterState = { search: '', category: 'all', status: 'all', sort: 'newest' };
 let pendingDeleteId = null;
 let isFetchingApi = false;
+let lastFocusedElement = null;
 
 // Referencias al DOM
 const formElement = document.querySelector('#project-form');
@@ -164,9 +165,8 @@ function refreshUI() {
 /**
  * Vincula limpieza en vivo de errores al editar campos de un formulario.
  * @param {HTMLFormElement} form
- * @param {string} prefix
  */
-function bindLiveInputClear(form, prefix) {
+function bindLiveInputClear(form) {
   if (!form) return;
   form.querySelectorAll('.form-control').forEach(input => {
     input.addEventListener('input', () => {
@@ -189,7 +189,7 @@ function bindLiveInputClear(form, prefix) {
 function setupEventListeners() {
   if (formElement) {
     formElement.addEventListener('submit', handleCreateSubmit);
-    bindLiveInputClear(formElement, 'project');
+    bindLiveInputClear(formElement);
   }
 
   if (btnResetForm) {
@@ -224,7 +224,7 @@ function setupEventListeners() {
   // Eventos del modal de edición
   if (editForm) {
     editForm.addEventListener('submit', handleEditSubmit);
-    bindLiveInputClear(editForm, 'edit');
+    bindLiveInputClear(editForm);
   }
   if (btnCloseEditModal) btnCloseEditModal.addEventListener('click', closeEditModal);
   if (btnCancelEdit) btnCancelEdit.addEventListener('click', closeEditModal);
@@ -348,6 +348,7 @@ function openEditModal(projectId) {
   const project = currentProjects.find(p => p.id === projectId);
   if (!project || !editModal || !editForm) return;
 
+  lastFocusedElement = document.activeElement;
   clearFormErrors(editForm);
   editForm.querySelector('#edit-project-id').value = project.id;
   editForm.querySelector('#edit-title').value = project.title;
@@ -365,6 +366,10 @@ function closeEditModal() {
   if (!editModal) return;
   editModal.hidden = true;
   clearFormErrors(editForm);
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+    lastFocusedElement = null;
+  }
 }
 
 /**
@@ -409,6 +414,7 @@ function openDeleteModal(projectId) {
   const project = currentProjects.find(p => p.id === projectId);
   if (!project || !deleteModal) return;
 
+  lastFocusedElement = document.activeElement;
   pendingDeleteId = projectId;
   if (deleteProjectName) {
     deleteProjectName.textContent = `"${project.title}"`;
@@ -420,6 +426,10 @@ function openDeleteModal(projectId) {
 function closeDeleteModal() {
   pendingDeleteId = null;
   if (deleteModal) deleteModal.hidden = true;
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+    lastFocusedElement = null;
+  }
 }
 
 /**
